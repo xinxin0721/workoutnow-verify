@@ -1,0 +1,26 @@
+name: iOS Verify
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: List project
+        run: xcodebuild -list -project WorkOutNow.xcodeproj
+
+      - name: Build WorkOutNow
+        run: |
+          xcodebuild build \
+            -project WorkOutNow.xcodeproj \
+            -scheme WorkOutNow \
+            -destination 'generic/platform=iOS Simulator'
